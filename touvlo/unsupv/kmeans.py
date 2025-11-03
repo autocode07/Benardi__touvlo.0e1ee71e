@@ -23,12 +23,8 @@ def euclidean_dist(p, q):
     :returns: Distance between 2 points.
     :rtype: float
     """
-    dist = p - q
-    dist = power(dist, 2)
-    dist = sum(dist)
-    dist = sqrt(dist)
-
-    return dist
+    """TODO: Implement this function"""
+    pass
 
 
 def find_closest_centroids(X, initial_centroids):

@@ -81,17 +81,24 @@ def numerical_grad(J, theta, err):
     :returns: Computed numeric gradient.
     :rtype: numpy.array
     """
-    num_grad = zeros(theta.shape, dtype=float64)
+    grad = zeros(theta.shape, dtype=float64)
     perturb = zeros(theta.shape, dtype=float64)
-
+    
     for i in range(len(theta)):
+        # Set perturbation vector
         perturb[i] = err
-        loss1 = J(theta - perturb)
-        loss2 = J(theta + perturb)
-        num_grad[i] = (loss2 - loss1) / (2 * err)
+        
+        # Compute J(theta + err) and J(theta - err)
+        loss1 = J(theta + perturb)
+        loss2 = J(theta - perturb)
+        
+        # Compute numerical gradient using central difference
+        grad[i] = (loss1 - loss2) / (2 * err)
+        
+        # Reset perturbation vector
         perturb[i] = 0
-
-    return num_grad
+    
+    return grad
 
 
 def feature_normalize(X):
