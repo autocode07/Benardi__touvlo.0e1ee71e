@@ -31,7 +31,8 @@ def g_grad(x):
     :returns: Sigmoid gradient at value.
     :rtype: obj
     """
-    return g(x) * (1 - g(x))
+    sigmoid_x = g(x)
+    return sigmoid_x * (1 - sigmoid_x)
 
 
 def gradient_descent(X, y, grad, initial_theta,
